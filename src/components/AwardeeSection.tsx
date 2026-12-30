@@ -136,56 +136,39 @@ export const AwardeeSection: React.FC = () => {
         </div>
       </div>
 
-      {/* Lightbox Modal for full certificate inspection */}
+      {/* Full-resolution click-to-zoom lightbox (matching RecentWorkWall) */}
       <AnimatePresence>
         {selectedAward && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
+            transition={{ duration: 0.22 }}
             onClick={() => setSelectedAward(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 sm:p-6 backdrop-blur-sm"
+            className="fixed inset-0 z-[90] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 sm:p-8"
             role="dialog"
             aria-modal="true"
             aria-label={selectedAward.title}
           >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.94, y: 12 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 8 }}
-              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-white/15 bg-white p-4 sm:p-6 shadow-2xl"
+            <button
+              type="button"
+              onClick={() => setSelectedAward(null)}
+              aria-label="Close preview"
+              className="absolute top-5 right-5 flex h-11 w-11 items-center justify-center rounded-full bg-white/12 text-white border border-white/20 transition-colors hover:bg-white/25 cursor-pointer"
             >
-              <div className="mb-4 flex items-start justify-between gap-4">
-                <div>
-                  <p className="text-xs font-medium text-[#6B7280]">
-                    {selectedAward.period} · {selectedAward.issuer}
-                  </p>
-                  <h3 className="mt-1 text-lg sm:text-xl font-bold tracking-tight text-[#111111]">
-                    {selectedAward.title}
-                  </h3>
-                </div>
+              <X className="h-5 w-5" />
+            </button>
 
-                <button
-                  type="button"
-                  onClick={() => setSelectedAward(null)}
-                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#EAEAEA] bg-[#F9FAFB] text-[#111111] transition-colors hover:bg-[#111111] hover:text-white cursor-pointer"
-                  aria-label="Close preview"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-
-              <div className="flex flex-1 items-center justify-center overflow-auto rounded-2xl border border-[#EAEAEA] bg-[#F9FAFB] p-4">
-                <img
-                  src={selectedAward.image}
-                  alt={selectedAward.imageAlt}
-                  className="max-h-[68vh] w-auto max-w-full rounded-lg object-contain shadow-md"
-                />
-              </div>
-            </motion.div>
+            <motion.img
+              initial={{ opacity: 0, scale: 0.94 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.94 }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              src={selectedAward.image}
+              alt={selectedAward.imageAlt}
+              className="max-h-[88vh] max-w-[92vw] rounded-2xl shadow-2xl object-contain bg-white"
+            />
           </motion.div>
         )}
       </AnimatePresence>

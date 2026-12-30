@@ -549,10 +549,29 @@ export const ProjectMotionCard: React.FC<ProjectMotionCardProps> = ({ slug }) =>
           muted
           playsInline
           onError={() => setVideoFailed(true)}
-          className="h-full w-full object-cover object-center"
+          className="absolute inset-0 h-full w-full object-cover object-center"
         />
       </div>
     );
   }
-  return <BintaroMotionScene />;
+
+  if (videoFailed) {
+    return <BintaroMotionScene />;
+  }
+
+  return (
+    <div className="relative h-full w-full overflow-hidden bg-white">
+      <video
+        src="/videos/BintaroJaya-Video-Scroll-16-9.mp4"
+        poster="/images/Carousel Project/Design 2 - Bintaro Jaya.webp"
+        preload="metadata"
+        autoPlay
+        loop
+        muted
+        playsInline
+        onError={() => setVideoFailed(true)}
+        className="absolute inset-0 h-full w-full object-cover object-center"
+      />
+    </div>
+  );
 };

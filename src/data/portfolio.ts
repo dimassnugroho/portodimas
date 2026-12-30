@@ -99,7 +99,7 @@ export const OWNER = {
   portfolioDrive:
     'https://drive.google.com/file/d/1OCx8wYxsgi80eYpEonsvzejQa-pOVOav/view?usp=sharing',
   location: 'Tangerang Selatan, Indonesia',
-  availability: 'Available for full-time internship',
+  availability: 'Available for new opportunity',
   awardBadge: '2nd Runner Up · PTKIN National Hackathon 2025',
   heroBio:
     'Final-year Informatics Engineering student (GPA 3.79) bridging product management, UI/UX design, and Agile delivery.',
@@ -175,16 +175,6 @@ export const EXPERIENCES = [
     role: 'Product Designer – Intern',
     company: 'Gipsy Research (B2B SaaS)',
     period: 'Apr → Jun 2026',
-  },
-  {
-    role: 'Head of UIUX & PM Division',
-    company: 'GDGoC UIN Jakarta',
-    period: 'Dec 2025 → Jun 2026',
-  },
-  {
-    role: 'Vice President',
-    company: 'HIMTI UIN Jakarta',
-    period: 'May 2025 → May 2026',
   },
 ];
 

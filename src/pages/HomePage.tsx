@@ -56,25 +56,25 @@ export const HomePage: React.FC = () => {
 
   return (
     <main id="top" className="relative bg-white overflow-x-clip">
-      {/* 1. HERO SECTION — exact 100% viewport height above the fold */}
-      <section className="relative flex flex-col justify-between min-h-[100svh] lg:h-[100svh] lg:max-h-[100svh] pt-20 pb-0 sm:pt-24 overflow-hidden">
+      {/* 1. HERO SECTION — locked to exact 100% browser viewport across devices & zoom */}
+      <section className="relative flex w-full h-[100dvh] min-h-[100dvh] max-h-[100dvh] flex-col justify-between pt-[clamp(5.75rem,12dvh,8.5rem)] pb-0 overflow-hidden">
         {/* Soft centered neon lime-green radial aura */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-[56%] -z-0 h-[420px] w-[420px] sm:h-[540px] sm:w-[680px] -translate-x-1/2 -translate-y-1/2 rounded-full aura-radial opacity-85"
+          className="pointer-events-none absolute left-1/2 top-[56%] -z-0 h-[min(420px,62dvh)] w-[min(420px,80vw)] sm:h-[min(540px,70dvh)] sm:w-[min(680px,75vw)] -translate-x-1/2 -translate-y-1/2 rounded-full aura-radial opacity-85"
         />
 
-        <div className="relative z-10 mx-auto flex w-full max-w-[1320px] flex-1 flex-col justify-between px-5 sm:px-8 lg:px-12">
-          <div>
-            {/* Massive 2-line Headline mixing sans + animated italic serif statements */}
+        <div className="relative z-10 mx-auto flex min-h-0 w-full max-w-[1320px] flex-1 flex-col justify-between px-5 sm:px-8 lg:px-12">
+          <div className="shrink-0">
+            {/* Massive 2-line Headline scaling fluidly with BOTH width and viewport height */}
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="relative z-20 mt-4 sm:mt-8 text-center text-[clamp(2.2rem,5vw,4.35rem)] font-bold leading-[0.98] tracking-[-0.04em] text-[#111111]"
+              className="relative z-20 mt-[clamp(0.4rem,2dvh,1.75rem)] text-center text-[clamp(1.85rem,min(4.8vw,6.8dvh),4.35rem)] font-bold leading-[0.98] tracking-[-0.04em] text-[#111111]"
             >
               Hi, I&apos;m {OWNER.firstName}
-              <span className="relative mt-1 flex min-h-[1.12em] items-center justify-center overflow-hidden font-editorial text-[clamp(2.05rem,5vw,4.6rem)] font-normal leading-[1.02] text-[#111111]">
+              <span className="relative mt-1 flex min-h-[1.12em] items-center justify-center overflow-hidden font-editorial text-[clamp(1.75rem,min(4.8vw,7dvh),4.6rem)] font-normal leading-[1.02] text-[#111111]">
                 <AnimatePresence mode="wait">
                   <motion.span
                     key={OWNER.rotatingStatements[statementIndex % OWNER.rotatingStatements.length]}
@@ -92,13 +92,13 @@ export const HomePage: React.FC = () => {
           </div>
 
           {/* Asymmetric Hero Stage pinned to fill remaining viewport height */}
-          <div className="relative z-10 mt-auto grid flex-1 grid-cols-1 items-end gap-6 lg:grid-cols-12 lg:gap-4 min-h-0">
+          <div className="relative z-10 mt-auto grid min-h-0 flex-1 grid-cols-1 grid-rows-[1fr_auto_auto] lg:grid-rows-1 items-end gap-2 sm:gap-4 lg:grid-cols-12 lg:gap-4">
             {/* Left Side */}
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.2 }}
-              className="flex flex-col items-center text-center lg:col-span-4 lg:items-start lg:text-left pb-6 lg:pb-14 order-2 lg:order-1"
+              className="flex flex-col items-center text-center lg:col-span-4 lg:items-start lg:text-left pb-2 lg:pb-[clamp(1.5rem,5dvh,3.5rem)] order-2 lg:order-1 shrink-0"
             >
               <div className="pill-glass inline-flex items-center gap-2.5 rounded-full px-4 py-2 text-xs font-medium text-[#111111]">
                 <span className="relative flex h-2.5 w-2.5">
@@ -114,7 +114,7 @@ export const HomePage: React.FC = () => {
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-              className="relative flex h-full items-end justify-center lg:col-span-4 order-1 lg:order-2 min-h-[340px]"
+              className="relative flex h-full min-h-0 w-full items-end justify-center lg:col-span-4 order-1 lg:order-2"
             >
               <HeroPortraitDeck activeIndex={statementIndex} />
             </motion.div>
@@ -124,18 +124,18 @@ export const HomePage: React.FC = () => {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.26 }}
-              className="flex flex-col items-center text-center lg:col-span-4 lg:items-end lg:text-right pb-8 lg:pb-14 order-3"
+              className="flex flex-col items-center text-center lg:col-span-4 lg:items-end lg:text-right pb-[clamp(1.25rem,3.5dvh,3.5rem)] order-3 shrink-0"
             >
-              <p className="max-w-[290px] text-sm sm:text-[15px] leading-relaxed text-[#4B5563]">
+              <p className="max-w-[290px] text-xs sm:text-sm lg:text-[15px] leading-relaxed text-[#4B5563]">
                 {OWNER.heroBio}
               </p>
 
-              <div className="mt-5 flex flex-wrap items-center justify-center lg:justify-end gap-2.5">
+              <div className="mt-3 sm:mt-4 lg:mt-5 flex flex-wrap items-center justify-center lg:justify-end gap-2.5">
                 <a
                   href={OWNER.whatsappUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="btn-primary group inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium shadow-[0_12px_28px_-10px_rgba(17,17,17,0.45)] transition-all duration-300 hover:scale-[1.03] cursor-pointer"
+                  className="btn-primary group inline-flex items-center gap-2 rounded-full px-5 py-2.5 sm:py-3 text-xs sm:text-sm font-medium shadow-[0_12px_28px_-10px_rgba(17,17,17,0.45)] transition-all duration-300 hover:scale-[1.03] cursor-pointer"
                 >
                   Get In Touch
                   <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -145,7 +145,7 @@ export const HomePage: React.FC = () => {
                   href={OWNER.portfolioDrive}
                   target="_blank"
                   rel="noreferrer"
-                  className="pill-glass inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium text-[#111111] transition-all duration-300 hover:border-[#111111] hover:scale-[1.02]"
+                  className="pill-glass inline-flex items-center gap-2 rounded-full px-5 py-2.5 sm:py-3 text-xs sm:text-sm font-medium text-[#111111] transition-all duration-300 hover:border-[#111111] hover:scale-[1.02]"
                 >
                   <Download className="h-4 w-4" />
                   Download CV
@@ -309,13 +309,13 @@ export const HomePage: React.FC = () => {
           <div className="mt-14 sm:mt-16 grid grid-cols-1 gap-7 md:grid-cols-2 lg:gap-8">
             {PROJECTS.map((project, idx) => {
               const cardClassName =
-                'group relative flex h-[360px] sm:h-[400px] flex-col justify-between overflow-hidden rounded-3xl border border-[#EAEAEA] bg-[#F4F5F6] card-ambient card-ambient-hover transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5';
+                'group relative flex h-[320px] sm:h-[350px] flex-col justify-between overflow-hidden rounded-3xl border border-[#EAEAEA] bg-[#F4F5F6] card-ambient card-ambient-hover transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5';
               const cardContent = (
                 <>
                   {/* Full-bleed motion graphic / mockup canvas */}
                   {project.slug === 'marketing-bsd-city' ||
                   project.slug === 'marketing-bintaro-jaya' ? (
-                    <div className="absolute inset-0 will-change-transform transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-2 group-hover:scale-[1.02]">
+                    <div className="absolute inset-0 h-full w-full will-change-transform transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]">
                       <ProjectMotionCard slug={project.slug} />
                     </div>
                   ) : project.coverImage ? (

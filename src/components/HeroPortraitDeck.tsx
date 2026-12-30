@@ -20,9 +20,9 @@ export const HeroPortraitDeck: React.FC<HeroPortraitDeckProps> = ({ activeIndex 
 
   return (
     <div className="relative flex h-full w-full items-end justify-center select-none pointer-events-none">
-      {/* Cutout portrait scales cleanly to fit the exact remaining viewport height */}
+      {/* Cutout portrait scales fluidly to fit the exact remaining viewport height at any zoom */}
       <div
-        className="relative h-[420px] sm:h-[520px] lg:h-[calc(100svh-180px)] lg:max-h-[680px] w-[360px] sm:w-[480px] lg:w-[640px] lg:-mx-20 -mt-12 lg:-mt-20 overflow-hidden"
+        className="relative h-full max-h-[680px] min-h-0 w-[min(92vw,520px)] lg:w-[640px] lg:-mx-20 overflow-hidden"
         style={{
           maskImage:
             'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 74%, rgba(0,0,0,0) 100%)',
