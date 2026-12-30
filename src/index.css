@@ -168,7 +168,7 @@
   box-shadow: 0 6px 20px -10px rgba(17, 17, 17, 0.08);
 }
 
-/* Primary CTA pill button (auto-adapts to Light & Dark mode) */
+/* Primary CTA pill button */
 .btn-primary {
   background-color: #111111;
   color: #FFFFFF;
@@ -176,80 +176,4 @@
 
 .btn-primary:hover {
   background-color: #000000;
-}
-
-html.dark button.btn-primary,
-html.dark a.btn-primary {
-  background-color: #F3F4F6 !important;
-  color: #111111 !important;
-}
-
-html.dark button.btn-primary:hover,
-html.dark a.btn-primary:hover {
-  background-color: #FFFFFF !important;
-}
-
-/* Smooth Dark Mode theme toggle */
-html.dark,
-html.dark body,
-html.dark main,
-html.dark footer {
-  background-color: #0B0B0C !important;
-  color: #F3F4F6 !important;
-}
-
-html.dark .bg-white,
-html.dark .bg-white\/90,
-html.dark .bg-white\/78,
-html.dark .bg-white\/70 {
-  background-color: #141416 !important;
-}
-
-html.dark .bg-\[\#F9FAFB\],
-html.dark .bg-\[\#F9FAFB\]\/55,
-html.dark .bg-\[\#F9FAFB\]\/60 {
-  background-color: #18181B !important;
-}
-
-html.dark .text-\[\#111111\] {
-  color: #F3F4F6 !important;
-}
-
-html.dark .text-\[\#4B5563\],
-html.dark .text-\[\#374151\] {
-  color: #D1D5DB !important;
-}
-
-html.dark .text-\[\#6B7280\] {
-  color: #9CA3AF !important;
-}
-
-html.dark .border-\[\#EAEAEA\],
-html.dark .border-\[\#EAEAEA\]\/80,
-html.dark .border-\[\#EAEAEA\]\/90,
-html.dark .divide-\[\#EAEAEA\] > :not(:first-child) {
-  border-color: #27272A !important;
-}
-
-html.dark .pill-glass {
-  background: rgba(24, 24, 27, 0.82);
-  border-color: #27272A;
-  color: #F3F4F6;
-}
-
-html.dark .aura-radial,
-html.dark .aura-band {
-  opacity: 0.48;
-}
-
-html.dark .from-white {
-  --tw-gradient-from: #0B0B0C !important;
-}
-
-html.dark .via-white\/80 {
-  --tw-gradient-via: rgba(11, 11, 12, 0.78) !important;
-}
-
-html.dark .from-\[\#F9FAFB\] {
-  --tw-gradient-from: #18181B !important;
 }

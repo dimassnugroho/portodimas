@@ -95,7 +95,8 @@ export const OWNER = {
   whatsappUrl: `https://api.whatsapp.com/send/?phone=628118087072&text=${encodeURIComponent(
     'Halo Dimas, saya mengunjungi portofolio Anda dan tertarik untuk berdiskusi lebih lanjut.\n\nNama: \nAsal/Perusahaan: \nKeperluan (Magang / Kolaborasi / Proyek): \nPesan singkat: '
   )}&type=phone_number&app_absent=0`,
-  linkedin: 'https://www.linkedin.com/in/dimas-setyo-nugroho',
+  linkedin: 'https://www.linkedin.com/in/dimas-setyo-nugroho/',
+  instagram: 'https://www.instagram.com/dmassen_/',
   portfolioDrive:
     'https://drive.google.com/file/d/1OCx8wYxsgi80eYpEonsvzejQa-pOVOav/view?usp=sharing',
   location: 'Tangerang Selatan, Indonesia',
@@ -565,7 +566,7 @@ export const PROJECTS: ProjectItem[] = [
     summary:
       'A freelance conversion-focused marketing website designed and developed to help prospective buyers explore residential clusters, compare house types and installments, and schedule private visits.',
     categories: ['Freelance', 'UI/UX & Dev'],
-    year: '2025',
+    year: '2026',
     role: 'UI/UX Designer & Developer',
     timeline: '4 Weeks',
     client: 'BSD City Marketing (Freelance)',
@@ -642,7 +643,7 @@ export const PROJECTS: ProjectItem[] = [
     summary:
       'A freelance digital showcase designed and developed to help buyers discover ideal residential units, explore exclusive Bintaro Jaya promos, and connect directly with property specialists.',
     categories: ['Freelance', 'UI/UX & Dev'],
-    year: '2025',
+    year: '2026',
     role: 'UI/UX Designer & Developer',
     timeline: '4 Weeks',
     client: 'Bintaro Jaya Marketing (Freelance)',

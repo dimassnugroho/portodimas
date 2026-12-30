@@ -21,13 +21,6 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onComplete }) => {
   const dotRef = useRef<HTMLSpanElement>(null);
   const onCompleteRef = useRef(onComplete);
   onCompleteRef.current = onComplete;
-  const [isDark] = useState(() => {
-    if (typeof window === 'undefined') return false;
-    return (
-      document.documentElement.classList.contains('dark') ||
-      localStorage.getItem('theme') === 'dark'
-    );
-  });
 
   useEffect(() => {
     const prevOverflow = document.body.style.overflow;
@@ -91,9 +84,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onComplete }) => {
         initial={{ opacity: 1 }}
         animate={{ opacity: isFlying ? 0 : 1 }}
         transition={{ duration: 0.95, ease: [0.65, 0, 0.35, 1] }}
-        className={`absolute inset-0 ${isFlying ? 'pointer-events-none' : 'pointer-events-auto'} ${
-          isDark ? 'bg-[#0B0B0C]' : 'bg-white'
-        }`}
+        className={`absolute inset-0 bg-white ${isFlying ? 'pointer-events-none' : 'pointer-events-auto'}`}
       >
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
           <div className="absolute left-1/2 top-1/2 h-[420px] w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#B4F835]/14 blur-[120px]" />
@@ -152,9 +143,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onComplete }) => {
           {/* Faint ghost layer */}
           <p
             aria-hidden="true"
-            className={`font-editorial italic font-normal whitespace-nowrap leading-[0.95] tracking-[-0.04em] ${
-              isDark ? 'text-white/15' : 'text-[#9CA3AF]/30'
-            }`}
+            className="font-editorial italic font-normal whitespace-nowrap leading-[0.95] tracking-[-0.04em] text-[#9CA3AF]/30"
           >
             {OWNER.fullWordmark}
           </p>
@@ -168,9 +157,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onComplete }) => {
               delay: 0.2,
               ease: [0.37, 0, 0.63, 1],
             }}
-            className={`font-editorial italic font-normal whitespace-nowrap leading-[0.95] tracking-[-0.04em] absolute inset-0 ${
-              isDark ? 'text-[#F3F4F6]' : 'text-[#111111]'
-            }`}
+            className="font-editorial italic font-normal whitespace-nowrap leading-[0.95] tracking-[-0.04em] absolute inset-0 text-[#111111]"
           >
             {OWNER.fullWordmark}
           </motion.p>

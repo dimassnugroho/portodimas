@@ -114,15 +114,6 @@ export const AboutLanyardCard: React.FC = () => {
       {/* Profile Social Icons */}
       <div className="flex items-center justify-center gap-5 p-1">
         <a
-          href="https://x.com"
-          target="_blank"
-          rel="noreferrer"
-          aria-label="X"
-          className="opacity-85 transition-all hover:scale-110 hover:opacity-100"
-        >
-          <img src="/images/lanyard/social-x.svg" alt="X" className="h-[19px] w-[19px]" />
-        </a>
-        <a
           href={OWNER.linkedin}
           target="_blank"
           rel="noreferrer"
@@ -136,7 +127,7 @@ export const AboutLanyardCard: React.FC = () => {
           />
         </a>
         <a
-          href="https://instagram.com"
+          href={OWNER.instagram}
           target="_blank"
           rel="noreferrer"
           aria-label="Instagram"

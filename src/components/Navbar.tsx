@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { OWNER, PROJECTS } from '../data/portfolio';
 
 const NAV_LINKS = [
@@ -19,23 +19,8 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({ hideBrand = false }) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [isDark, setIsDark] = useState(() => {
-    if (typeof window === 'undefined') return false;
-    return localStorage.getItem('theme') === 'dark';
-  });
   const location = useLocation();
   const navigate = useNavigate();
-
-  useEffect(() => {
-    const root = document.documentElement;
-    if (isDark) {
-      root.classList.add('dark');
-      localStorage.setItem('theme', 'dark');
-    } else {
-      root.classList.remove('dark');
-      localStorage.setItem('theme', 'light');
-    }
-  }, [isDark]);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 24);
@@ -82,9 +67,7 @@ export const Navbar: React.FC<NavbarProps> = ({ hideBrand = false }) => {
       <header
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
           scrolled
-            ? isDark
-              ? 'bg-[#0B0B0C]/82 backdrop-blur-xl border-b border-white/10 py-3.5 shadow-[0_8px_30px_-16px_rgba(0,0,0,0.7)]'
-              : 'bg-white/82 backdrop-blur-xl border-b border-[#EAEAEA]/85 py-3.5 shadow-[0_8px_24px_-16px_rgba(17,17,17,0.08)]'
+            ? 'bg-white/82 backdrop-blur-xl border-b border-[#EAEAEA]/85 py-3.5 shadow-[0_8px_24px_-16px_rgba(17,17,17,0.08)]'
             : 'bg-transparent py-5 md:py-6'
         }`}
       >
@@ -93,10 +76,8 @@ export const Navbar: React.FC<NavbarProps> = ({ hideBrand = false }) => {
           <Link
             id="navbar-brand"
             to="/"
-            className={`flex items-center gap-2.5 transition-opacity ${
+            className={`flex items-center gap-2.5 text-[#111111] transition-opacity ${
               hideBrand ? 'opacity-0 pointer-events-none' : 'opacity-100 hover:opacity-75'
-            } ${
-              isDark ? 'text-[#F3F4F6]' : 'text-[#111111]'
             }`}
             aria-label="Home"
           >
@@ -117,11 +98,7 @@ export const Navbar: React.FC<NavbarProps> = ({ hideBrand = false }) => {
                   key={item.hash}
                   type="button"
                   onClick={() => handleNavClick(item.hash)}
-                  className={`text-sm font-medium transition-colors cursor-pointer ${
-                    isDark
-                      ? 'text-[#A1A1AA] hover:text-white'
-                      : 'text-[#6B7280] hover:text-[#111111]'
-                  }`}
+                  className="text-sm font-medium text-[#6B7280] transition-colors hover:text-[#111111] cursor-pointer"
                 >
                   {item.label}
                 </button>
@@ -129,25 +106,6 @@ export const Navbar: React.FC<NavbarProps> = ({ hideBrand = false }) => {
             </nav>
 
             <div className="flex items-center gap-2.5">
-              {/* Theme Toggle Circle */}
-              <button
-                type="button"
-                onClick={() => setIsDark((prev) => !prev)}
-                aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-                title={isDark ? 'Light mode' : 'Dark mode'}
-                className={`flex h-10 w-10 items-center justify-center rounded-full border backdrop-blur-sm transition-all duration-300 cursor-pointer ${
-                  isDark
-                    ? 'border-white/15 bg-[#18181B]/90 text-[#B4F835] hover:border-[#B4F835]/60'
-                    : 'border-[#EAEAEA] bg-white/90 text-[#111111] shadow-[0_4px_16px_-6px_rgba(0,0,0,0.08)] hover:border-[#111111]'
-                }`}
-              >
-                {isDark ? (
-                  <Sun className="h-[17px] w-[17px] text-[#B4F835]" />
-                ) : (
-                  <Moon className="h-[17px] w-[17px]" />
-                )}
-              </button>
-
               {/* Solid CTA Pill Button */}
               <a
                 href={OWNER.whatsappUrl}
@@ -163,11 +121,7 @@ export const Navbar: React.FC<NavbarProps> = ({ hideBrand = false }) => {
                 type="button"
                 onClick={() => setMenuOpen(true)}
                 aria-label="Open navigation menu"
-                className={`flex lg:hidden h-10 w-10 items-center justify-center rounded-full border backdrop-blur-sm transition-all duration-300 cursor-pointer ${
-                  isDark
-                    ? 'border-white/15 bg-[#18181B]/90 text-[#F3F4F6] hover:border-white/40'
-                    : 'border-[#EAEAEA] bg-white/90 text-[#111111] shadow-[0_4px_16px_-6px_rgba(0,0,0,0.08)] hover:border-[#111111]'
-                }`}
+                className="flex lg:hidden h-10 w-10 items-center justify-center rounded-full border border-[#EAEAEA] bg-white/90 text-[#111111] shadow-[0_4px_16px_-6px_rgba(0,0,0,0.08)] backdrop-blur-sm transition-all duration-300 hover:border-[#111111] cursor-pointer"
               >
                 <Menu className="h-[17px] w-[17px]" />
               </button>
