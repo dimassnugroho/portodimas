@@ -1,0 +1,255 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --color-ink: #111111;
+  --color-muted: #6B7280;
+  --color-subtle: #9CA3AF;
+  --color-surface: #F9FAFB;
+  --color-border: #EAEAEA;
+  --color-lime-aura: #B4F835;
+  --color-lime-soft: #D9FF7A;
+}
+
+:root {
+  --aura-primary: #B4F835;
+  --aura-secondary: #D9FF7A;
+  --aura-tint: rgba(180, 248, 53, 0.28);
+  --aura-border: rgba(180, 248, 53, 0.55);
+  --aura-ink: #3F6212;
+  --aura-badge-bg: rgba(180, 248, 53, 0.16);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #FFFFFF;
+    color: #111111;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #FFFFFF;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+/* Soft radial / mesh aura glow utilities */
+.aura-radial {
+  background: radial-gradient(
+    ellipse 62% 58% at 50% 50%,
+    var(--aura-primary) 0%,
+    var(--aura-secondary) 36%,
+    rgba(255, 255, 255, 0) 74%
+  );
+  filter: blur(56px);
+  pointer-events: none;
+  transition: background 0.6s ease;
+}
+
+.aura-band {
+  background:
+    radial-gradient(
+      ellipse 70% 85% at 50% 52%,
+      var(--aura-primary) 0%,
+      var(--aura-secondary) 38%,
+      rgba(255, 255, 255, 0) 76%
+    ),
+    radial-gradient(
+      ellipse 45% 60% at 20% 60%,
+      var(--aura-secondary) 0%,
+      rgba(255, 255, 255, 0) 70%
+    ),
+    radial-gradient(
+      ellipse 45% 60% at 80% 45%,
+      var(--aura-primary) 0%,
+      rgba(255, 255, 255, 0) 70%
+    );
+  filter: blur(48px);
+  opacity: 0.72;
+  pointer-events: none;
+  transition: background 0.6s ease;
+}
+
+/* Continuous logo marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 30s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-scroll-reverse {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee-reverse {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll-reverse 34s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee-reverse {
+  animation-play-state: paused;
+}
+
+/* Subtle pulsing status dot */
+@keyframes status-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.status-ping {
+  animation: status-pulse 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Oversized edge-to-edge footer wordmark */
+.footer-wordmark {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(3.6rem, 17vw, 17.5rem);
+  line-height: 0.78;
+  letter-spacing: -0.045em;
+  user-select: none;
+}
+
+/* Subtle editorial card shadow */
+.card-ambient {
+  box-shadow:
+    0 1px 2px rgba(17, 17, 17, 0.03),
+    0 12px 32px -12px rgba(17, 17, 17, 0.06);
+}
+
+.card-ambient-hover:hover {
+  box-shadow:
+    0 4px 10px rgba(17, 17, 17, 0.04),
+    0 24px 48px -18px rgba(17, 17, 17, 0.11);
+}
+
+/* Glass pill surface */
+.pill-glass {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid #EAEAEA;
+  box-shadow: 0 6px 20px -10px rgba(17, 17, 17, 0.08);
+}
+
+/* Primary CTA pill button (auto-adapts to Light & Dark mode) */
+.btn-primary {
+  background-color: #111111;
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background-color: #000000;
+}
+
+html.dark button.btn-primary,
+html.dark a.btn-primary {
+  background-color: #F3F4F6 !important;
+  color: #111111 !important;
+}
+
+html.dark button.btn-primary:hover,
+html.dark a.btn-primary:hover {
+  background-color: #FFFFFF !important;
+}
+
+/* Smooth Dark Mode theme toggle */
+html.dark,
+html.dark body,
+html.dark main,
+html.dark footer {
+  background-color: #0B0B0C !important;
+  color: #F3F4F6 !important;
+}
+
+html.dark .bg-white,
+html.dark .bg-white\/90,
+html.dark .bg-white\/78,
+html.dark .bg-white\/70 {
+  background-color: #141416 !important;
+}
+
+html.dark .bg-\[\#F9FAFB\],
+html.dark .bg-\[\#F9FAFB\]\/55,
+html.dark .bg-\[\#F9FAFB\]\/60 {
+  background-color: #18181B !important;
+}
+
+html.dark .text-\[\#111111\] {
+  color: #F3F4F6 !important;
+}
+
+html.dark .text-\[\#4B5563\],
+html.dark .text-\[\#374151\] {
+  color: #D1D5DB !important;
+}
+
+html.dark .text-\[\#6B7280\] {
+  color: #9CA3AF !important;
+}
+
+html.dark .border-\[\#EAEAEA\],
+html.dark .border-\[\#EAEAEA\]\/80,
+html.dark .border-\[\#EAEAEA\]\/90,
+html.dark .divide-\[\#EAEAEA\] > :not(:first-child) {
+  border-color: #27272A !important;
+}
+
+html.dark .pill-glass {
+  background: rgba(24, 24, 27, 0.82);
+  border-color: #27272A;
+  color: #F3F4F6;
+}
+
+html.dark .aura-radial,
+html.dark .aura-band {
+  opacity: 0.48;
+}
+
+html.dark .from-white {
+  --tw-gradient-from: #0B0B0C !important;
+}
+
+html.dark .via-white\/80 {
+  --tw-gradient-via: rgba(11, 11, 12, 0.78) !important;
+}
+
+html.dark .from-\[\#F9FAFB\] {
+  --tw-gradient-from: #18181B !important;
+}

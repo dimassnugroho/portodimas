@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="194" height="194" viewBox="0 0 194 194" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path id="Clover Studio Backdrop" d="M97 0C113 0 124 11 127 25C139 15 157 15 168 26C179 37 179 55 169 67C183 70 194 81 194 97C194 113 183 124 169 127C179 139 179 157 168 168C157 179 139 179 127 169C124 183 113 194 97 194C81 194 70 183 67 169C55 179 37 179 26 168C15 157 15 139 25 127C11 124 0 113 0 97C0 81 11 70 25 67C15 55 15 37 26 26C37 15 55 15 67 25C70 11 81 0 97 0Z" fill="url(#paint0_linear_0_17)"/>
+<defs>
+<linearGradient id="paint0_linear_0_17" x1="97" y1="0" x2="97" y2="194" gradientUnits="userSpaceOnUse">
+<stop stop-color="#D8F0FF"/>
+<stop offset="1" stop-color="#F5FBFF"/>
+</linearGradient>
+</defs>
+</svg>
